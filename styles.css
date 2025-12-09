@@ -1,0 +1,473 @@
+/* ======================================================== */
+/* RESET */
+/* ======================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ======================================================== */
+/* GLOBAL */
+/* ======================================================== */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #0a0a0a, #1b1b1b 40%, #ff003c 80%, #00eaff);
+    color: white;
+    min-height: 100vh;
+}
+
+h1, h2 {
+    font-size: clamp(2rem, 2.5vw, 2.5rem);
+    color: #00eaff;
+    text-shadow: 0 0 12px #ff003c;
+}
+
+.h1, h2 {
+    margin-top: 1.5rem;
+    font-size: 1.6rem;
+    color: #ddd;
+}
+
+p {
+    color: #ddd;
+}
+
+/* ======================================================== */
+/* HEADER */
+/* ======================================================== */
+.header {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 1rem;
+    border-bottom: 2px solid #00eaff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.logo {
+    width: clamp(50px, 7vw, 70px);
+    height: clamp(50px, 7vw, 70px);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.title {
+    flex: 1;
+    text-align: center;
+    color: #ff003c;
+    text-shadow: 0 0 8px #00eaff;
+}
+
+.neon-title {
+    color: #e0ffff;
+    text-shadow:
+        0 0 5px #00e5ff,
+        0 0 10px #00e5ff,
+        0 0 20px #00e5ff,
+        0 0 40px #008c9e;
+    animation: neonPulseCyan 2s infinite alternate;
+}
+
+@keyframes neonPulseCyan {
+    0% {
+        opacity: 1;
+        text-shadow: 0 0 10px #00e5ff, 0 0 20px #00e5ff, 0 0 40px #00e5ff;
+    }
+    100% {
+        opacity: 0.8;
+        text-shadow: 0 0 5px #00e5ff, 0 0 10px #00e5ff, 0 0 20px #008c9e;
+    }
+}
+
+/* ======================================================== */
+/* MENÚ */
+/* ======================================================== */
+.menu ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+}
+
+.menu a {
+    color: #00eaff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.menu a:hover {
+    color: #ff003c;
+}
+
+/* BOTÓN HAMBURGUESA */
+.hamburger {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #00eaff;
+    cursor: pointer;
+    display: none;
+}
+
+/* MENÚ MÓVIL */
+@media (max-width: 850px) {
+    .hamburger { display: block; }
+
+    .menu {
+        position: absolute;
+        top: 90px;
+        right: 10px;
+        background: rgba(0,0,0,0.9);
+        padding: 1rem;
+        border-radius: 8px;
+        display: none;
+        width: 200px;
+    }
+
+    .menu.active {
+        display: block;
+        animation: fadeIn 0.3s;
+    }
+
+    .menu ul {
+        flex-direction: column;
+    }
+}
+
+/* ======================================================== */
+/* HERO */
+/* ======================================================== */
+.hero {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.hero-title {
+    color: #00eaff;
+    text-shadow: 0 0 12px #ff003c;
+}
+
+.hero-sub {
+    font-size: 1.1rem;
+    color: #ddd;
+}
+
+/* ======================================================== */
+/* CONTAINER DE TARJETAS */
+/* ======================================================== */
+.container {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+@media (min-width: 600px) {
+    .container { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 900px) {
+    .container { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ======================================================== */
+/* TARJETAS */
+/* ======================================================== */
+.card {
+    background: rgba(26, 26, 26, 0.55);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 0 20px #00eaff;
+    transform: translateY(-5px) scale(1.02);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 8px;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+}
+
+/* ======================================================== */
+/* BOTONES TARJETAS */
+/* ======================================================== */
+.bottom-row {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn {
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #4287f5;
+    color: white;
+    transition: 0.3s;
+    flex-grow: 1;
+}
+
+.btn:hover { background: #1a5fd1; }
+
+.btn-info {
+    background: #4CAF50;
+}
+
+.btn-info:hover {
+    background: #388E3C;
+}
+
+/* ======================================================== */
+/* TARJETA MENÚ GRANDE */
+/* ======================================================== */
+.menu-card {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.80);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.menu-card-content {
+    background: #111;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 20px;
+    padding: 0.5rem;
+    box-shadow: 0 0 25px #ff0055;
+    animation: fadeUp 0.3s ease;
+    background: rgba(0,0,0,0.80);
+    position: relative;
+}
+.menu-card-content img {
+    max-height: 35vh;       /* ✅ imagen limitada */
+    width: 100%;
+    object-fit: contain;   /* ✅ visible completa */
+    margin-bottom: 0.5rem;
+    border-radius: 12px;
+}
+
+
+/* ======================================================== */
+/* BURBUJAS */
+/* ======================================================== */
+.menu-bubble {
+    background: rgba(255,255,255,0.08);
+    padding: 0.8rem;
+    border-radius: 14px;
+    margin-top: 0.6rem;
+    box-shadow: inset 0 0 8px rgba(255,255,255,0.2);
+}
+
+.menu-title {
+    color: #b084ff;
+    text-shadow: 0 0 6px #5a00ff;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* ======================================================== */
+/* ITEM MENÚ */
+/* ======================================================== */
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #00eaff;
+    padding: 8px 2px;
+    
+}
+
+.menu-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-name {
+    color: #ff6fd8;
+    text-shadow: 0 0 6px #ff1fa8;
+    font-weight: bold;
+}
+
+.menu-desc {
+    color: #9adfff;
+    font-size: 0.75rem;
+}
+
+.menu-side {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-price {
+    color: #00ffb3;
+    font-weight: bold;
+}
+
+.mini-btn {
+    background: #ff003c;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+.mini-btn:hover { background: #c4002c; }
+
+/* ======================================================== */
+/* FOOTER */
+/* ======================================================== */
+.footer {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(0,0,0,0.7);
+    border-top: 2px solid #ff003c;
+}
+
+/* ======================================================== */
+/* ANIMACIONES */
+/* ======================================================== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+/* ======================================================== */
+/* FIX VISUAL CELULAR MENÚ */
+/* ======================================================== */
+@media (max-width: 600px) {
+
+    .menu-card-content {
+        max-height: 90vh;
+        overflow-y: auto;
+        padding-bottom: 1rem;
+    }
+
+      .menu-bubble {
+        width: 100%;
+        font-size: 0.9rem;
+        background: rgba(0,0,0,0.6);
+        color: white;
+    }
+
+    .menu-title {
+        color: #b084ff !important;
+        font-size: 1rem;
+        text-align: center;
+        display: block;
+        margin-bottom: 0.6rem;
+    }
+
+    .menu-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .menu-side {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .menu-name {
+        font-size: 0.95rem;
+        color: #ff77d4;
+    }
+
+    .menu-desc {
+        display: block;
+        font-size: 0.75rem;
+        color: #ccc;
+        width: 100%;
+        margin-top: 2px;
+    }
+
+    .menu-price {
+        font-size: 0.85rem;
+    }
+
+    .mini-btn {
+        padding: 4px 10px;
+        font-size: 0.75rem;
+    }
+}
+/* ======================================================== */
+/*ITEN MENÚ */
+/* ======================================================== */
+@media (max-width: 600px) {
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #00eaff;
+    padding: 8px 2px;
+    
+}
+
+.menu-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-name {
+    color: #ff6fd8;
+    text-shadow: 0 0 6px #ff1fa8;
+    font-weight: bold;
+}
+
+.menu-desc {
+    color: #9adfff;
+    font-size: 0.75rem;
+}
+
+.menu-side {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-price {
+    color: #00ffb3;
+    font-weight: bold;
+}
+
+.mini-btn {
+    background: #ff003c;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+.mini-btn:hover { background: #c4002c; }
+
+
+}
